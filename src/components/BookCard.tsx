@@ -1,14 +1,33 @@
+import { useState } from "react";
 import type { Book } from "@/domain/book";
 import { Availability } from "./Availability";
 import { GenreBadge } from "./GenreBadge";
 
 export function BookCard({ book }: { book: Book }) {
+  const [showDetails, setShowDetails] = useState(false);
+
   return (
     <article className="grid gap-2 rounded-xl border p-4">
       <h2 className="text-lg font-semibold">{book.title}</h2>
       <GenreBadge genre={book.genre} />
       <p>{book.author}</p>
       <Availability book={book} />
+      <button
+        type="button"
+        className="w-fit text-sm underline"
+        aria-expanded={showDetails}
+        onClick={() => setShowDetails((shown) => !shown)}
+      >
+        {showDetails ? "Moins d'infos" : "Plus d'infos"}
+      </button>
+      {showDetails && (
+        <dl className="grid grid-cols-[auto_1fr] gap-x-3 text-sm">
+          <dt>Année</dt>
+          <dd>{book.year}</dd>
+          <dt>ISBN</dt>
+          <dd>{book.isbn}</dd>
+        </dl>
+      )}
     </article>
   );
 }
