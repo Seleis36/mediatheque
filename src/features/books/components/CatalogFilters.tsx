@@ -1,5 +1,5 @@
-import { GENRE_LABELS, GENRES } from "@/domain/book";
-import type { CatalogSearch } from "@/search";
+import { GENRE_LABELS, GENRES } from "../api/schemas";
+import type { CatalogSearch } from "../search";
 
 export type SearchChanges = Partial<Record<keyof CatalogSearch, string>>;
 export type ChangeOptions = { replace?: boolean };

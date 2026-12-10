@@ -1,17 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
-import { bookQueries } from "@/api/queries";
-import { BookGrid } from "@/components/BookGrid";
+import { bookQueries } from "../api/queries";
+import { BookGrid } from "../components/BookGrid";
 import {
   CatalogFilters,
   type ChangeOptions,
   type SearchChanges,
-} from "@/components/CatalogFilters";
-import { ErrorView } from "@/components/ErrorView";
-import { Pagination } from "@/components/Pagination";
-import { Panel } from "@/components/Panel";
-import { Spinner } from "@/components/Spinner";
-import { DEFAULT_PARAMS, parseCatalogSearch } from "@/search";
+} from "../components/CatalogFilters";
+import { ErrorView } from "@/shared/ui/ErrorView";
+import { Pagination } from "../components/Pagination";
+import { Panel } from "@/shared/ui/Panel";
+import { Spinner } from "@/shared/ui/Spinner";
+import { DEFAULT_PARAMS, parseCatalogSearch } from "../search";
 
 export function CatalogPage() {
   const [params, setParams] = useSearchParams();

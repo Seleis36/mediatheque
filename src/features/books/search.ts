@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { GENRES } from "@/domain/book";
+import { GENRES } from "./api/schemas";
 
 export const SORTS = ["title", "-year"] as const;
 

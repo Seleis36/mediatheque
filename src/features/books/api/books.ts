@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { BookSchema } from "@/domain/book";
-import type { CatalogSearch } from "@/search";
-import { http } from "./http";
+import { BookSchema } from "./schemas";
+import type { CatalogSearch } from "../search";
+import { http } from "@/shared/api/http";
 
 export const BookPageSchema = z.object({
   data: z.array(BookSchema),

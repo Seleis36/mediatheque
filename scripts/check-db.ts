@@ -1,7 +1,7 @@
 // Valide les livres d'un fichier json-server : node scripts/check-db.ts [fichier]
 import { readFileSync } from "node:fs";
 import { z } from "zod";
-import { BookSchema } from "../src/domain/book.ts";
+import { BookSchema } from "../src/features/books/api/schemas.ts";
 
 const file = process.argv[2] ?? "db.json";
 const db = JSON.parse(readFileSync(file, "utf8")) as { books?: unknown[] };
