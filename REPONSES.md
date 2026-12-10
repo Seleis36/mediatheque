@@ -1,6 +1,6 @@
 # TP final « Médiathèque » : réponses
 
-Dépôt : _(lien vers le dépôt git à compléter)_
+Dépôt : https://github.com/Seleis36/mediatheque
 
 Chaque étape a son commit (`git log --oneline`). Les expérimentations marquées **[vérifié]** ont été
 rejouées pour de bon (ligne de commande, tests Vitest ou Playwright), avec le code remis en état
