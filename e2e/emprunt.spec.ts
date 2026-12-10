@@ -30,11 +30,12 @@ test("Tom emprunte Fondation, le retrouve dans ses emprunts, puis le rend", asyn
   await expect(loansLink).toHaveText("Mes emprunts3");
 
   await loansLink.click();
-  const row = page.getByRole("listitem").filter({ hasText: "Fondation" });
+  const row = page.getByRole("main").getByRole("listitem").filter({ hasText: "Fondation" });
   await expect(row).toContainText("À rendre dans 21 jours");
   await row.getByRole("button", { name: "Rendre" }).click();
 
-  await expect(page.getByRole("link", { name: "Fondation" })).toHaveCount(0);
+  await expect(page.getByRole("main").getByRole("link", { name: "Fondation" })).toHaveCount(0);
+  await expect(page.getByText("« Fondation » a bien été rendu.")).toBeVisible();
   await expect(loansLink).toHaveText("Mes emprunts2");
 });
 
