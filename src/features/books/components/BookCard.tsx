@@ -1,11 +1,16 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
+import { bookQueries } from "../api/queries";
 import type { Book } from "../api/schemas";
 import { Availability } from "./Availability";
 import { GenreBadge } from "./GenreBadge";
 
 export function BookCard({ book }: { book: Book }) {
   const [showDetails, setShowDetails] = useState(false);
+  const queryClient = useQueryClient();
+  // Précharge la fiche dès l'intention (survol ou focus du lien).
+  const prefetch = () => void queryClient.prefetchQuery(bookQueries.detail(book.id));
 
   return (
     <article className="grid gap-2 rounded-xl border p-4">
@@ -13,7 +18,12 @@ export function BookCard({ book }: { book: Book }) {
       <GenreBadge genre={book.genre} />
       <p>{book.author}</p>
       <Availability book={book} />
-      <Link to={`/catalogue/${book.id}`} className="w-fit text-sm font-medium underline">
+      <Link
+        to={`/catalogue/${book.id}`}
+        className="w-fit text-sm font-medium underline"
+        onMouseEnter={prefetch}
+        onFocus={prefetch}
+      >
         Voir la fiche
       </Link>
       <button
