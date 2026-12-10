@@ -35,7 +35,8 @@ export const BookInputSchema = z.object({
   isbn: z
     .string("L'ISBN compte 13 chiffres")
     .trim()
-    .regex(/^\d{13}$/, "L'ISBN compte 13 chiffres")
+    // abort : inutile de vérifier la clé de contrôle d'un ISBN qui n'a pas 13 chiffres
+    .regex(/^\d{13}$/, { error: "L'ISBN compte 13 chiffres", abort: true })
     .refine(isValidIsbn13, "Clé de contrôle invalide"),
   title: z.string("Titre obligatoire").trim().min(1, "Titre obligatoire"),
   author: z.string("Auteur obligatoire").trim().min(1, "Auteur obligatoire"),
