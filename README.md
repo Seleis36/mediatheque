@@ -1,32 +1,50 @@
-# React + TypeScript + Vite
+# Médiathèque : TP final React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Catalogue de médiathèque : React 19 + TypeScript, Vite, Zod, TanStack Query, React Router,
+Zustand, React Hook Form, Tailwind CSS 4 et shadcn/ui, tests Vitest + Testing Library + MSW,
+et Playwright pour le bout en bout.
 
-Currently, two official plugins are available:
+Réponses aux questions du sujet : [`REPONSES.md`](REPONSES.md). Un commit par étape (`git log`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Lancer
 
-## React Compiler
+Node ≥ 22.12.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run db:reset   # crée db.json à partir de db.seed.json
+npm run api        # terminal 1 : API json-server sur http://localhost:3001
+npm run dev        # terminal 2 : application sur http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Options de l'API : `npm run api -- --delay 1500`, `--jitter 2000`, `--file db-corrompu.json`.
+
+Comptes : `lea@mediatheque.fr` / `lea`, `tom@mediatheque.fr` / `tom`,
+`admin@mediatheque.fr` / `admin` (administration).
+
+## Vérifier
+
+```sh
+npm run typecheck
+npm run lint
+npm run build
+npm run test:run               # Vitest, sans API
+npm run test:e2e               # Playwright, avec le Chrome installé (réinitialise db.json)
+node scripts/check-db.ts [fichier]
+```
+
+## Organisation
+
+```
+src/
+├─ main.tsx
+├─ app/          App, routeur, QueryClient, layout, erreurs de route
+├─ features/
+│  ├─ books/     catalogue, fiche, nouveautés, administration (API publique : index.ts)
+│  ├─ auth/      session (Zustand), connexion, RequireAuth
+│  ├─ loans/     mes emprunts, compteur
+│  └─ theme/     thème clair / sombre
+├─ shared/       http, format, composants d'interface (shadcn/ui), sans dépendance aux features
+└─ test/         MSW (mini json-server en mémoire), setup, renderApp
+e2e/             parcours Playwright
+```

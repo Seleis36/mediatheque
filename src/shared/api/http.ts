@@ -5,7 +5,7 @@ export class HttpError extends Error {
   readonly code: string | undefined;
 
   constructor(status: number, code: string | undefined) {
-    super(`HTTP ${status}${code ? ` (${code})` : ""}`);
+    super(`Le serveur a répondu ${status}${code ? ` (${code})` : ""}.`);
     this.name = "HttpError";
     this.status = status;
     this.code = code;
