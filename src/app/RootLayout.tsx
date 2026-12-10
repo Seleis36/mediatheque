@@ -33,6 +33,11 @@ export function RootLayout() {
                 <LoanCount userId={user.id} />
               </NavLink>
             )}
+            {user?.role === "admin" && (
+              <NavLink to="/admin" className={navLinkClass}>
+                Administration
+              </NavLink>
+            )}
           </nav>
           <div className="ml-auto flex items-center gap-4">
             <UserMenu />

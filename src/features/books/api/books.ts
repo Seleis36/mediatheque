@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BookSchema } from "./schemas";
+import { BookSchema, type BookInput } from "./schemas";
 import type { CatalogSearch } from "../search";
 import { http } from "@/shared/api/http";
 import { addDays, toIsoDate } from "@/shared/lib/format";
@@ -47,4 +47,8 @@ export function returnBook(id: string) {
 export function fetchBorrowedBy(userId: string) {
   const params = new URLSearchParams({ borrowedBy: userId, _sort: "dueDate" });
   return http(`/books?${params}`, z.array(BookSchema));
+}
+
+export function createBook(input: BookInput) {
+  return http("/books", BookSchema, { method: "POST", body: JSON.stringify(input) });
 }
