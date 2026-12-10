@@ -9,6 +9,7 @@ export default defineConfig({
   resolve: { alias: { "@": "/src" } },
   test: {
     environment: "jsdom",
+    include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/test/setup.ts"],
     env: { TZ: "Europe/Paris" }, // mêmes dates sur tous les postes
   },
