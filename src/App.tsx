@@ -1,15 +1,16 @@
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { bookQueries } from "./api/queries";
 import { BookGrid } from "./components/BookGrid";
 import { CatalogFilters } from "./components/CatalogFilters";
 import { ErrorView } from "./components/ErrorView";
 import { Panel } from "./components/Panel";
 import { Spinner } from "./components/Spinner";
 import { visibleBooks, type Filters } from "./domain/filters";
-import { useBooks } from "./hooks/useBooks";
 
 export default function App() {
   const [filters, setFilters] = useState<Filters>({ q: "", genre: "tous", sort: "title" });
-  const { state, retry } = useBooks(filters.genre);
+  const query = useQuery(bookQueries.byGenre(filters.genre));
 
   return (
     <div className="mx-auto max-w-6xl p-6">
@@ -18,9 +19,9 @@ export default function App() {
           filters={filters}
           onChange={(changes) => setFilters((previous) => ({ ...previous, ...changes }))}
         />
-        {state.status === "loading" && <Spinner />}
-        {state.status === "error" && <ErrorView error={state.error} onRetry={retry} />}
-        {state.status === "success" && <Results books={visibleBooks(state.books, filters)} />}
+        {query.isPending && <Spinner />}
+        {query.isError && <ErrorView error={query.error} onRetry={() => void query.refetch()} />}
+        {query.isSuccess && <Results books={visibleBooks(query.data, filters)} />}
       </Panel>
     </div>
   );
