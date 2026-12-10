@@ -7,11 +7,14 @@ import {
   type ChangeOptions,
   type SearchChanges,
 } from "../components/CatalogFilters";
+import { formatCount } from "@/shared/lib/format";
 import { ErrorView } from "@/shared/ui/ErrorView";
 import { Pagination } from "../components/Pagination";
 import { Panel } from "@/shared/ui/Panel";
 import { Spinner } from "@/shared/ui/Spinner";
 import { DEFAULT_PARAMS, parseCatalogSearch } from "../search";
+
+const BOOK_FORMS = { one: "livre", other: "livres" };
 
 export function CatalogPage() {
   const [params, setParams] = useSearchParams();
@@ -42,9 +45,7 @@ export function CatalogPage() {
       {query.isError && <ErrorView error={query.error} onRetry={() => void query.refetch()} />}
       {query.isSuccess && (
         <div className={query.isPlaceholderData ? "grid gap-4 opacity-50" : "grid gap-4"}>
-          <p>
-            {query.data.items} livre{query.data.items > 1 ? "s" : ""}
-          </p>
+          <p>{formatCount(query.data.items, BOOK_FORMS)}</p>
           <BookGrid books={query.data.data} />
           <Pagination
             page={search.page}

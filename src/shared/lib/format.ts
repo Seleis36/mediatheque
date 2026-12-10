@@ -42,3 +42,11 @@ export function toIsoDate(date: Date): string {
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 }
+
+const pluralRules = new Intl.PluralRules("fr-FR");
+
+/** B5 : 0 livre, 1 livre, 2 livres (en français, 0 et 1 sont au singulier). */
+export function formatCount(count: number, forms: { one: string; other: string }): string {
+  const form = pluralRules.select(count) === "one" ? forms.one : forms.other;
+  return `${count} ${form}`;
+}

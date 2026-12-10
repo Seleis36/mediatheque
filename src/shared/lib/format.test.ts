@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { addDays, daysUntil, formatDate, formatDueIn, toIsoDate } from "./format";
+import { addDays, daysUntil, formatCount, formatDate, formatDueIn, toIsoDate } from "./format";
 
 const today = new Date(2026, 11, 10, 15, 0); // 10 décembre 2026, 15 h (heure de Paris)
 
@@ -48,5 +48,21 @@ describe("addDays", () => {
 describe("toIsoDate", () => {
   test("utilise les composantes locales, même à 0 h 30", () => {
     expect(toIsoDate(new Date(2026, 0, 1, 0, 30))).toBe("2026-01-01");
+  });
+});
+
+describe("formatCount", () => {
+  const forms = { one: "livre", other: "livres" };
+
+  test("suit les règles du pluriel français", () => {
+    expect(formatCount(0, forms)).toBe("0 livre");
+    expect(formatCount(1, forms)).toBe("1 livre");
+    expect(formatCount(2, forms)).toBe("2 livres");
+    expect(formatCount(1_000_000, forms)).toBe("1000000 livres");
+  });
+
+  test("en anglais, 0 est au pluriel", () => {
+    expect(new Intl.PluralRules("fr").select(0)).toBe("one");
+    expect(new Intl.PluralRules("en").select(0)).toBe("other");
   });
 });

@@ -73,3 +73,20 @@ test("une adresse inconnue affiche une page 404", async () => {
   expect(await screen.findByRole("heading", { name: "Page introuvable" })).toBeInTheDocument();
   expect(screen.getByText("Cette adresse ne mène nulle part.")).toBeInTheDocument();
 });
+
+test("la recherche n'envoie qu'une requête après la saisie (debounce)", async () => {
+  const titles: string[] = [];
+  server.events.on("request:start", ({ request }) => {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/books") titles.push(url.searchParams.get("title:contains") ?? "");
+  });
+  const { user, router } = renderApp("/catalogue");
+  await screen.findByText("4 livres");
+
+  await user.type(screen.getByLabelText("Titre"), "fondation");
+
+  expect(await screen.findByText("1 livre")).toBeInTheDocument();
+  expect(router.state.location.search).toBe("?q=fondation");
+  expect(titles).toEqual(["", "fondation"]);
+  server.events.removeAllListeners();
+});
