@@ -2,6 +2,7 @@ import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { useNavigate, useSearchParams } from "react-router";
 import { HttpError } from "@/shared/api/http";
+import { Button } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/Field";
 import { Panel } from "@/shared/ui/Panel";
 import { login } from "../api";
@@ -54,7 +55,7 @@ export function LoginPage() {
           required
         />
         {state.error && (
-          <p role="alert" className="text-red-700">
+          <p role="alert" className="text-destructive">
             {state.error}
           </p>
         )}
@@ -67,8 +68,8 @@ export function LoginPage() {
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="w-fit rounded border px-3 py-1">
+    <Button type="submit" disabled={pending} className="w-fit">
       {pending ? "Connexion…" : "Se connecter"}
-    </button>
+    </Button>
   );
 }

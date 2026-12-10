@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
 import { HttpError } from "@/shared/api/http";
+import { Button } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/Field";
 import { useCreateBook } from "../api/mutations";
 import { BookInputSchema, GENRE_LABELS, GENRES, type Book, type BookInput } from "../api/schemas";
@@ -52,7 +53,7 @@ export function BookForm({ onCreated }: { onCreated: (book: Book) => void }) {
         <label htmlFor={genreId}>Genre</label>
         <select
           id={genreId}
-          className="rounded border px-2 py-1"
+          className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm"
           aria-invalid={errors.genre ? true : undefined}
           aria-describedby={errors.genre ? `${genreId}-error` : undefined}
           {...register("genre")}
@@ -64,23 +65,19 @@ export function BookForm({ onCreated }: { onCreated: (book: Book) => void }) {
           ))}
         </select>
         {errors.genre && (
-          <p id={`${genreId}-error`} className="text-sm text-red-700">
+          <p id={`${genreId}-error`} className="text-sm text-destructive">
             {errors.genre.message}
           </p>
         )}
       </div>
       {errors.root && (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-destructive">
           {errors.root.message}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-fit rounded border px-3 py-1"
-      >
+      <Button type="submit" disabled={isSubmitting} className="w-fit">
         {isSubmitting ? "Enregistrement…" : "Ajouter le livre"}
-      </button>
+      </Button>
     </form>
   );
 }

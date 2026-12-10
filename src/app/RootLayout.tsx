@@ -3,20 +3,24 @@ import { Link, NavLink, Outlet, useNavigation } from "react-router";
 import { useAuthStore, UserMenu } from "@/features/auth";
 import { LoanCount } from "@/features/loans";
 import { ThemeToggle } from "@/features/theme";
+import { cn } from "@/shared/lib/utils";
 import { Spinner } from "@/shared/ui/Spinner";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  isActive ? "font-semibold underline" : "";
+  cn("text-muted-foreground hover:text-foreground", isActive && "font-semibold text-foreground underline");
 
 export function RootLayout() {
   const navigation = useNavigation();
   const user = useAuthStore((state) => state.user);
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+    <div className="min-h-screen bg-background text-foreground">
       <div
         aria-hidden="true"
-        className={`fixed inset-x-0 top-0 h-0.5 bg-primary ${navigation.state === "loading" ? "" : "invisible"}`}
+        className={cn(
+          "fixed inset-x-0 top-0 h-0.5 bg-primary",
+          navigation.state !== "loading" && "invisible",
+        )}
       />
       <header className="border-b">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-6 p-4">

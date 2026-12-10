@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { Button } from "@/shared/ui/button";
 import { useAuthStore } from "../store";
 
 export function UserMenu() {
@@ -13,11 +14,11 @@ export function UserMenu() {
     );
   }
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2">
       <span>{user.name}</span>
-      <button type="button" className="underline" onClick={logout}>
+      <Button variant="ghost" onClick={logout}>
         Se déconnecter
-      </button>
+      </Button>
     </div>
   );
 }

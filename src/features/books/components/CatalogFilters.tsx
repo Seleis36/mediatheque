@@ -16,7 +16,7 @@ export function CatalogFilters({ search, onChange }: Props) {
         Titre
         <input
           type="search"
-          className="rounded border px-2 py-1"
+          className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm"
           value={search.q}
           onChange={(event) =>
             onChange({ q: event.target.value, page: "1" }, { replace: true })
@@ -26,7 +26,7 @@ export function CatalogFilters({ search, onChange }: Props) {
       <label className="grid gap-1">
         Genre
         <select
-          className="rounded border px-2 py-1"
+          className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm"
           value={search.genre}
           onChange={(event) => onChange({ genre: event.target.value, page: "1" })}
         >
@@ -41,7 +41,7 @@ export function CatalogFilters({ search, onChange }: Props) {
       <label className="grid gap-1">
         Tri
         <select
-          className="rounded border px-2 py-1"
+          className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm"
           value={search.sort}
           onChange={(event) => onChange({ sort: event.target.value, page: "1" })}
         >

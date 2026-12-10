@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { loginPath, useAuthStore } from "@/features/auth";
 import { HttpError } from "@/shared/api/http";
 import { formatDueIn } from "@/shared/lib/format";
+import { Button } from "@/shared/ui/button";
 import { useBorrowBook } from "../api/mutations";
 import { bookQueries } from "../api/queries";
 import { Availability } from "../components/Availability";
@@ -39,7 +40,7 @@ export function BookPage() {
         {book.author}, {book.year}
       </p>
       {borrowedByMe ? (
-        <p className="text-emerald-700">
+        <p className="text-emerald-700 dark:text-emerald-400">
           Vous avez emprunté ce livre
           {book.dueDate !== null && ` : à rendre ${formatDueIn(book.dueDate)}`}.
         </p>
@@ -48,21 +49,20 @@ export function BookPage() {
       )}
       {book.borrowedBy === null &&
         (user ? (
-          <button
-            type="button"
-            className="w-fit rounded border px-3 py-1"
+          <Button
+            className="w-fit"
             disabled={borrow.isPending}
             onClick={() => borrow.mutate({ id: book.id, userId: user.id })}
           >
             {borrow.isPending ? "Emprunt…" : "Emprunter"}
-          </button>
+          </Button>
         ) : (
           <Link to={loginPath(`/catalogue/${book.id}`)} className="w-fit underline">
             Se connecter pour emprunter
           </Link>
         ))}
       {borrow.isError && (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-destructive">
           {borrowErrorMessage(borrow.error)}
         </p>
       )}
