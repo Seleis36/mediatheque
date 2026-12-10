@@ -1,29 +1,41 @@
 import { Suspense } from "react";
 import { Link, NavLink, Outlet, useNavigation } from "react-router";
+import { useAuthStore, UserMenu } from "@/features/auth";
+import { ThemeToggle } from "@/features/theme";
 import { Spinner } from "@/shared/ui/Spinner";
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  isActive ? "font-semibold underline" : "";
 
 export function RootLayout() {
   const navigation = useNavigation();
+  const user = useAuthStore((state) => state.user);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
       <div
         aria-hidden="true"
         className={`fixed inset-x-0 top-0 h-0.5 bg-primary ${navigation.state === "loading" ? "" : "invisible"}`}
       />
       <header className="border-b">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 p-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-6 p-4">
           <Link to="/" className="text-xl font-bold">
             Médiathèque
           </Link>
           <nav className="flex gap-4">
-            <NavLink
-              to="/catalogue"
-              className={({ isActive }) => (isActive ? "font-semibold underline" : "")}
-            >
+            <NavLink to="/catalogue" className={navLinkClass}>
               Catalogue
             </NavLink>
+            {user && (
+              <NavLink to="/emprunts" className={navLinkClass}>
+                Mes emprunts
+              </NavLink>
+            )}
           </nav>
+          <div className="ml-auto flex items-center gap-4">
+            <UserMenu />
+            <ThemeToggle />
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl p-6">
