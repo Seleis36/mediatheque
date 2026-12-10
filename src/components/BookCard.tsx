@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import type { Book } from "@/domain/book";
 import { Availability } from "./Availability";
 import { GenreBadge } from "./GenreBadge";
@@ -12,6 +13,9 @@ export function BookCard({ book }: { book: Book }) {
       <GenreBadge genre={book.genre} />
       <p>{book.author}</p>
       <Availability book={book} />
+      <Link to={`/catalogue/${book.id}`} className="w-fit text-sm font-medium underline">
+        Voir la fiche
+      </Link>
       <button
         type="button"
         className="w-fit text-sm underline"
