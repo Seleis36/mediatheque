@@ -1,5 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
+import { toast } from "sonner";
 import { loginPath, useAuthStore } from "@/features/auth";
 import { HttpError } from "@/shared/api/http";
 import { formatDueIn } from "@/shared/lib/format";
@@ -52,7 +53,12 @@ export function BookPage() {
           <Button
             className="w-fit"
             disabled={borrow.isPending}
-            onClick={() => borrow.mutate({ id: book.id, userId: user.id })}
+            onClick={() =>
+              borrow.mutate(
+                { id: book.id, userId: user.id },
+                { onSuccess: () => toast.success(`« ${book.title} » est à vous pour 21 jours.`) },
+              )
+            }
           >
             {borrow.isPending ? "Emprunt…" : "Emprunter"}
           </Button>

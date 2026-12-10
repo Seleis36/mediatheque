@@ -1,4 +1,4 @@
-import { keepPreviousData, queryOptions } from "@tanstack/react-query";
+import { infiniteQueryOptions, keepPreviousData, queryOptions } from "@tanstack/react-query";
 import type { CatalogSearch } from "../search";
 import { fetchBook, fetchBooks, fetchBorrowedBy } from "./books";
 
@@ -14,6 +14,16 @@ export const bookQueries = {
     queryOptions({
       queryKey: [...bookQueries.all(), "detail", id],
       queryFn: () => fetchBook(id),
+    }),
+  /** B2 : les livres les plus récents, par pages de VITE_PAGE_SIZE, pour une liste infinie. */
+  newest: () =>
+    infiniteQueryOptions({
+      queryKey: [...bookQueries.all(), "newest"],
+      queryFn: ({ pageParam }) =>
+        fetchBooks({ q: "", genre: "tous", sort: "-year", page: pageParam }),
+      initialPageParam: 1,
+      getNextPageParam: (lastPage, _pages, lastPageParam) =>
+        lastPageParam < lastPage.pages ? lastPageParam + 1 : undefined,
     }),
   borrowedBy: (userId: string) =>
     queryOptions({

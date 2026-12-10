@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import { Link, NavLink, Outlet, useNavigation } from "react-router";
 import { useAuthStore, UserMenu } from "@/features/auth";
 import { LoanCount } from "@/features/loans";
-import { ThemeToggle } from "@/features/theme";
+import { ThemeToggle, useThemeStore } from "@/features/theme";
 import { cn } from "@/shared/lib/utils";
+import { Toaster } from "@/shared/ui/sonner";
 import { Spinner } from "@/shared/ui/Spinner";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -12,6 +13,7 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 export function RootLayout() {
   const navigation = useNavigation();
   const user = useAuthStore((state) => state.user);
+  const theme = useThemeStore((state) => state.theme);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -30,6 +32,9 @@ export function RootLayout() {
           <nav className="flex gap-4">
             <NavLink to="/catalogue" className={navLinkClass}>
               Catalogue
+            </NavLink>
+            <NavLink to="/nouveautes" className={navLinkClass}>
+              Nouveautés
             </NavLink>
             {user && (
               <NavLink to="/emprunts" className={navLinkClass}>
@@ -54,6 +59,7 @@ export function RootLayout() {
           <Outlet />
         </Suspense>
       </main>
+      <Toaster theme={theme} position="bottom-right" />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { useCurrentUser } from "@/features/auth";
 import { bookQueries, useReturnBook } from "@/features/books";
 import { Panel } from "@/shared/ui/Panel";
@@ -21,7 +22,11 @@ export function LoansPage() {
       ) : (
         <ul className="grid gap-3">
           {books.map((book) => (
-            <LoanRow key={book.id} book={book} onReturn={() => returnBook.mutate(book.id)} />
+            <LoanRow key={book.id} book={book} onReturn={() =>
+                returnBook.mutate(book.id, {
+                  onSuccess: () => toast.success(`« ${book.title} » a bien été rendu.`),
+                })
+              } />
           ))}
         </ul>
       )}

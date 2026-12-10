@@ -23,6 +23,7 @@ test("un lecteur emprunte un livre disponible", async () => {
     await screen.findByText("Vous avez emprunté ce livre : à rendre dans 21 jours."),
   ).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Emprunter" })).not.toBeInTheDocument();
+  expect(await screen.findByText("« Fondation » est à vous pour 21 jours.")).toBeInTheDocument();
 });
 
 test("le serveur refuse un 4e emprunt", async () => {

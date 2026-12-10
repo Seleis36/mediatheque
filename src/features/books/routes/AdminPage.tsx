@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { toast } from "sonner";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -29,6 +30,7 @@ export default function AdminPage() {
           <BookForm
             onCreated={(book) => {
               setOpen(false);
+              toast.success(`« ${book.title} » a été ajouté au catalogue.`);
               void navigate(`/catalogue/${book.id}`);
             }}
           />
